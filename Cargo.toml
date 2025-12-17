@@ -1,0 +1,29 @@
+[package]
+name = "algos"
+version = "0.1.0"
+edition = "2024"
+authors=["Basel"]
+description="A bunch of useful algorithms I collected in one repo"
+# repository="https://github.com/Albassel/htpp"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+exclude = [
+    "levenshtein/tests.rs",
+    ".gitignore",
+    "README.md"
+]
+
+[[bench]]
+harness = false
+path = "benches/levenshtein.rs"
+name = "levenshtein"
+
+[profile.bench]
+lto = true
+codegen-units = 1
+opt-level = 3
+
+[dependencies]
+
+[dev-dependencies]
+criterion = "0.5.1"
